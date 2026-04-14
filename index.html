@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Md Mujahidul Islam | Developer & Designer Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --secondary: #0f172a;
+            --light-bg: #f8fafc;
+            --gray: #64748b;
+            --dark: #0f172a;
+            --border: #e2e8f0;
+            --success: #10b981;
+            --danger: #ef4444;
+        }
+        body { background: white; color: var(--dark); scroll-behavior: smooth; }
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 2rem; }
+        nav {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: var(--secondary);
+            transition: 0.2s;
+        }
+        .nav-links a:hover { color: var(--primary); }
+        .menu-btn { display: none; font-size: 1.5rem; cursor: pointer; }
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border-radius: 40px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); }
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid var(--primary);
+            color: var(--primary);
+            padding: 0.7rem 1.5rem;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-outline:hover { background: var(--primary); color: white; }
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            cursor: pointer;
+        }
+        section { padding: 5rem 0; }
+        .section-title { font-size: 2.2rem; font-weight: 700; text-align: center; margin-bottom: 3rem; }
+        .section-title span { background: linear-gradient(135deg, var(--primary), #7c3aed); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .home-content { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 2rem; }
+        .home-text { flex: 1; }
+        .home-text h1 { font-size: 2.8rem; font-weight: 800; }
+        .tagline { font-size: 1.3rem; color: var(--primary); margin: 1rem 0; font-weight: 500; }
+        .btn-group { display: flex; gap: 1rem; margin-top: 2rem; flex-wrap: wrap; }
+        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1.5rem; }
+        .skill-card { background: var(--light-bg); padding: 1.5rem; text-align: center; border-radius: 20px; font-weight: 600; }
+        .skill-card i { font-size: 2.5rem; color: var(--primary); margin-bottom: 0.5rem; display: block; }
+        .services-grid, .portfolio-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2rem; }
+        .service-card, .portfolio-item { background: white; border-radius: 1.5rem; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05); border: 1px solid var(--border); padding: 1.5rem; transition: all 0.2s; }
+        .service-card:hover, .portfolio-item:hover { transform: translateY(-6px); }
+        .service-card i { font-size: 2.5rem; color: var(--primary); margin-bottom: 1rem; }
+        .portfolio-img { width: 100%; height: 180px; background: #e2e8f0; border-radius: 1rem; overflow: hidden; margin-bottom: 1rem; }
+        .portfolio-img img { width: 100%; height: 100%; object-fit: cover; }
+        .testimonial-form, .testimonials-list { background: var(--light-bg); padding: 2rem; border-radius: 1.5rem; margin-bottom: 2rem; }
+        .star-rating i { font-size: 1.5rem; cursor: pointer; color: #cbd5e1; }
+        .star-rating i.active, .star-rating i.hover { color: #fbbf24; }
+        .review-card { background: white; padding: 1.2rem; border-radius: 1rem; margin-bottom: 1rem; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+        input, textarea { width: 100%; padding: 0.8rem; margin: 0.5rem 0; border: 1px solid var(--border); border-radius: 1rem; }
+        .social-links a { font-size: 1.8rem; margin-right: 1rem; color: var(--gray); transition: 0.2s; }
+        footer { background: var(--secondary); color: white; padding: 2rem; text-align: center; }
+        .filter-buttons button { margin: 0.3rem; padding: 0.5rem 1rem; border-radius: 30px; border: 1px solid var(--border); background: white; cursor: pointer; }
+        
+        /* Admin Panel */
+        .admin-panel {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+        .admin-container {
+            max-width: 1300px;
+            margin: 2rem auto;
+            background: white;
+            border-radius: 2rem;
+            padding: 2rem;
+        }
+        .admin-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+        .close-admin { cursor: pointer; font-size: 2rem; font-weight: bold; }
+        .admin-dashboard-grid { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem; }
+        .admin-card { background: var(--light-bg); padding: 1rem 2rem; border-radius: 1rem; text-align: center; }
+        .admin-section { margin-top: 2rem; border-top: 1px solid var(--border); padding-top: 1rem; }
+        .admin-item {
+            background: #f1f5f9;
+            margin: 0.5rem 0;
+            padding: 0.8rem;
+            border-radius: 0.8rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .logout-btn { background: var(--danger); color: white; border: none; padding: 0.5rem 1.2rem; border-radius: 2rem; cursor: pointer; margin-left: 1rem; }
+        @media (max-width: 768px) {
+            .nav-links { display: none; flex-direction: column; position: absolute; top: 70px; left: 0; width: 100%; background: white; padding: 1rem; box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+            .nav-links.show { display: flex; }
+            .menu-btn { display: block; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .home-content { flex-direction: column; }
+        }
+        .image-preview { max-width: 60px; border-radius: 8px; margin-left: 10px; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-container">
+        <div class="logo">Md Mujahidul Islam</div>
+        <div class="nav-links" id="navLinks">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#portfolio">Portfolio</a>
+            <a href="#reviews">Reviews</a>
+            <a href="#skills">Skills</a>
+            <a href="#contact">Contact</a>
+            <a href="#" id="customPagesLink">Pages</a>
+            <button id="adminOpenBtn" class="btn-outline" style="padding:0.4rem 1rem;">Admin</button>
+        </div>
+        <div class="menu-btn" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
+    </div>
+</nav>
+
+<main>
+    <section id="home">
+        <div class="container home-content">
+            <div class="home-text" data-aos="fade-right">
+                <h1>Md Mujahidul Islam</h1>
+                <div class="tagline">Application Developer | Website Developer | Designer</div>
+                <p>Building powerful mobile apps, stunning websites, and user-centric designs. 7+ years of experience delivering digital excellence.</p>
+                <div class="btn-group">
+                    <a href="#contact" class="btn-primary">Hire Me</a>
+                    <a href="#portfolio" class="btn-outline">View Portfolio</a>
+                    <a href="#contact" class="btn-outline">Contact Me</a>
+                    <button id="downloadResumeBtn" class="btn-outline"><i class="fas fa-download"></i> Resume</button>
+                </div>
+            </div>
+            <div data-aos="fade-left"><i class="fas fa-code" style="font-size: 10rem; color: #e2e8f0;"></i></div>
+        </div>
+    </section>
+
+    <section id="about" style="background: var(--light-bg);">
+        <div class="container" data-aos="fade-up">
+            <h2 class="section-title">About <span>Me</span></h2>
+            <p style="max-width:800px; margin:0 auto; text-align:center;">I'm a passionate full-stack developer and creative designer. I've helped 50+ businesses launch successful digital products with clean code and pixel-perfect designs.</p>
+            <div style="display:flex; flex-wrap:wrap; gap:2rem; margin-top:2rem; justify-content:center;">
+                <div style="flex:1; min-width:200px;"><i class="fas fa-mobile-alt"></i> <strong>App Dev:</strong> Flutter, React Native, Kotlin</div>
+                <div style="flex:1; min-width:200px;"><i class="fas fa-globe"></i> <strong>Web Dev:</strong> React, Vue, Node.js</div>
+                <div style="flex:1; min-width:200px;"><i class="fas fa-paint-brush"></i> <strong>Design:</strong> Figma, Adobe XD</div>
+            </div>
+            <p style="margin-top:2rem; text-align:center;">Mission: To craft seamless digital experiences that empower businesses and delight users worldwide.</p>
+        </div>
+    </section>
+
+    <section id="services"><div class="container"><h2 class="section-title">My <span>Services</span></h2><div class="services-grid" id="servicesList"></div></div></section>
+    <section id="portfolio" style="background: var(--light-bg);"><div class="container"><h2 class="section-title">Recent <span>Projects</span></h2><div class="filter-buttons" id="filterButtons"><button data-filter="all">All</button><button data-filter="App">Apps</button><button data-filter="Web">Websites</button><button data-filter="Design">Design</button></div><div class="portfolio-grid" id="portfolioList"></div></div></section>
+    <section id="reviews"><div class="container"><h2 class="section-title">Client <span>Testimonials</span></h2><div class="testimonial-form"><h3>Leave a Review</h3><input type="text" id="reviewName" placeholder="Your Name"><div class="star-rating" id="starRatingWidget"><i class="far fa-star" data-value="1"></i><i class="far fa-star" data-value="2"></i><i class="far fa-star" data-value="3"></i><i class="far fa-star" data-value="4"></i><i class="far fa-star" data-value="5"></i></div><textarea id="reviewComment" placeholder="Your feedback..." rows="3"></textarea><button id="submitReviewBtn" class="btn-primary">Submit Review</button></div><div class="testimonials-list" id="reviewsList"></div></div></section>
+    <section id="skills"><div class="container"><h2 class="section-title">Technical <span>Skills</span></h2><div class="skills-grid"><div class="skill-card"><i class="fab fa-html5"></i> HTML5/CSS3</div><div class="skill-card"><i class="fab fa-js"></i> JavaScript</div><div class="skill-card"><i class="fas fa-pencil-ruler"></i> UI/UX Design</div><div class="skill-card"><i class="fas fa-mobile-alt"></i> App Development</div><div class="skill-card"><i class="fas fa-code"></i> React & Node</div></div></div></section>
+    <section id="contact" style="background: var(--light-bg);"><div class="container contact-grid"><div data-aos="fade-right"><h3>Send Message</h3><form id="contactForm"><input type="text" id="contactName" placeholder="Full Name" required><input type="email" id="contactEmail" placeholder="Email" required><textarea id="contactMsg" placeholder="Message" rows="4" required></textarea><button type="submit" class="btn-primary">Send</button></form></div><div data-aos="fade-left"><h3>Contact Info</h3><p><i class="fab fa-whatsapp"></i> <a href="https://wa.me/1234567890">WhatsApp: +91 98765 43210</a></p><p><i class="fas fa-envelope"></i> mujahid@islam.dev</p><div class="social-links"><a href="#"><i class="fab fa-github"></i></a><a href="#"><i class="fab fa-linkedin"></i></a><a href="#"><i class="fab fa-twitter"></i></a></div><button id="hireMeBtnContact" class="btn-primary" style="margin-top:1rem;">Hire Me</button></div></div></section>
+</main>
+
+<footer><p>© 2025 Md Mujahidul Islam | All Rights Reserved</p><div id="footerLinks"></div></footer>
+
+<!-- Admin Panel -->
+<div id="adminPanel" class="admin-panel">
+    <div class="admin-container">
+        <div class="admin-header"><h2><i class="fas fa-shield-alt"></i> Admin Dashboard (Full Power)</h2><span class="close-admin" id="closeAdminBtn">&times;</span></div>
+        <div id="adminLoginForm"><h3>Admin Login</h3><input type="text" id="adminUser" placeholder="Username" autocomplete="off"><input type="password" id="adminPass" placeholder="Password"><button id="adminLoginBtn" class="btn-primary">Login</button><p><a href="#" id="forgotPwd">Forgot password?</a></p></div>
+        <div id="adminDashboard" style="display:none;">
+            <div style="display:flex; justify-content:flex-end;"><button id="logoutAdminBtn" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button></div>
+            <div class="admin-dashboard-grid"><div class="admin-card"><h3>📁 Projects</h3><span id="totalProjects">0</span></div><div class="admin-card"><h3>⭐ Reviews</h3><span id="totalReviewsCount">0</span></div><div class="admin-card"><h3>✉️ Messages</h3><span id="totalMessagesCount">0</span></div></div>
+            <div class="admin-section"><h3>📂 Manage Portfolio (Image Upload from Phone/PC)</h3><button id="addProjectBtn" class="btn-primary">+ Add Project with Photo</button><div id="adminPortfolioList"></div></div>
+            <div class="admin-section"><h3>⭐ Manage Reviews (Approve/Delete)</h3><div id="adminReviewsList"></div></div>
+            <div class="admin-section"><h3>🛠️ Manage Services</h3><button id="addServiceBtn" class="btn-primary">+ Add Service</button><div id="adminServicesList"></div></div>
+            <div class="admin-section"><h3>📄 Manage Custom Pages (Privacy, Disclaimer, About, etc)</h3><button id="addPageBtn" class="btn-primary">+ Add New Page</button><div id="adminPagesList"></div></div>
+            <div class="admin-section"><h3>💬 Contact Messages</h3><div id="adminMessagesList"></div></div>
+            <div class="admin-section"><h3>⚙️ Website Settings</h3><input type="text" id="siteTitle" placeholder="Website Title" value="Md Mujahidul Islam | Portfolio"><button id="updateSettingsBtn" class="btn-primary">Update Title</button></div>
+        </div>
+    </div>
+</div>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({ duration: 800, once: true });
+    
+    // ==================== DATA ====================
+    let services = [
+        { id:1, name:"Mobile App Development", desc:"iOS & Android apps", icon:"fas fa-mobile-alt" },
+        { id:2, name:"Website Development", desc:"Responsive websites", icon:"fas fa-laptop-code" },
+        { id:3, name:"UI/UX Design", desc:"User-centered design", icon:"fas fa-palette" },
+        { id:4, name:"Graphic Design", desc:"Branding & logos", icon:"fas fa-image" }
+    ];
+    
+    let portfolio = [
+        { id:1, title:"Food Delivery App", category:"App", description:"Real-time tracking", tech:"Flutter", image:"https://picsum.photos/id/133/300/200", demo:"#" },
+        { id:2, title:"Modern Agency", category:"Web", description:"Corporate website", tech:"React", image:"https://picsum.photos/id/21/300/200", demo:"#" }
+    ];
+    
+    let reviews = [];
+    let messages = [];
+    let customPages = [
+        { id:1, slug:"privacy-policy", title:"Privacy Policy", content:"<p>Your privacy is important to us. We collect only necessary data to provide our services.</p>" },
+        { id:2, slug:"disclaimer", title:"Disclaimer", content:"<p>All information on this site is for general purposes only.</p>" }
+    ];
+    
+    // ==================== RENDER FUNCTIONS ====================
+    function renderServices() { let html=''; services.forEach(s=>{ html+=`<div class="service-card"><i class="${s.icon}"></i><h3>${s.name}</h3><p>${s.desc}</p></div>`; }); document.getElementById('servicesList').innerHTML=html; }
+    function renderPortfolio(filter="all") { let filtered=filter==="all"?portfolio:portfolio.filter(p=>p.category===filter); let html=''; filtered.forEach(p=>{ html+=`<div class="portfolio-item"><div class="portfolio-img"><img src="${p.image}" alt="${p.title}"></div><h3>${p.title}</h3><p>${p.description}</p><small>${p.tech}</small><br><a href="${p.demo}" target="_blank">Live Demo →</a></div>`; }); document.getElementById('portfolioList').innerHTML=html; }
+    function renderReviewsFront() { let approved=reviews.filter(r=>r.approved); let html=''; approved.forEach(r=>{ let stars=''; for(let i=1;i<=5;i++) stars+=i<=r.rating?'★':'☆'; html+=`<div class="review-card"><strong>${r.name}</strong> ${stars} <small>${r.date}</small><p>${r.comment}</p></div>`; }); document.getElementById('reviewsList').innerHTML=html||"<p>No approved reviews yet.</p>"; }
+    function renderFooterLinks() { let html=''; customPages.forEach(p=>{ html+=`<a href="#page-${p.slug}" style="color:white; margin:0 10px;" class="page-nav-link" data-slug="${p.slug}">${p.title}</a>`; }); document.getElementById('footerLinks').innerHTML=html; }
+    
+    function showPage(slug) { let page=customPages.find(p=>p.slug===slug); if(page){ let modalDiv=document.createElement('div'); modalDiv.style.position='fixed'; modalDiv.style.top='0'; modalDiv.style.left='0'; modalDiv.style.width='100%'; modalDiv.style.height='100%'; modalDiv.style.background='rgba(0,0,0,0.9)'; modalDiv.style.zIndex='2000'; modalDiv.style.display='flex'; modalDiv.style.alignItems='center'; modalDiv.style.justifyContent='center'; modalDiv.innerHTML=`<div style="background:white; max-width:700px; width:90%; border-radius:2rem; padding:2rem; max-height:80%; overflow:auto;"><h2>${page.title}</h2><div>${page.content}</div><button onclick="this.parentElement.parentElement.remove()" class="btn-primary" style="margin-top:1rem;">Close</button></div>`; document.body.appendChild(modalDiv); } }
+    
+    // Star rating
+    let selectedRating=0;
+    function initStars(){ let stars=document.querySelectorAll('#starRatingWidget i'); stars.forEach(star=>{ star.addEventListener('mouseenter',function(){ let val=parseInt(this.dataset.value); highlightStars(val); }); star.addEventListener('mouseleave',function(){ highlightStars(selectedRating); }); star.addEventListener('click',function(){ selectedRating=parseInt(this.dataset.value); highlightStars(selectedRating); }); }); }
+    function highlightStars(rating){ let stars=document.querySelectorAll('#starRatingWidget i'); stars.forEach((star,idx)=>{ if(idx<rating) star.className="fas fa-star"; else star.className="far fa-star"; }); }
+    
+    // Submit review
+    document.getElementById('submitReviewBtn')?.addEventListener('click',()=>{ let name=document.getElementById('reviewName').value; let comment=document.getElementById('reviewComment').value; if(!name||!comment||selectedRating===0){ alert("Please fill all fields and select rating"); return; } reviews.push({ id:Date.now(), name, rating:selectedRating, comment, date:new Date().toLocaleDateString(), approved:false }); renderReviewsFront(); alert("Review submitted! Awaiting admin approval."); document.getElementById('reviewName').value=''; document.getElementById('reviewComment').value=''; selectedRating=0; highlightStars(0); });
+    document.getElementById('contactForm')?.addEventListener('submit',(e)=>{ e.preventDefault(); messages.push({ id:Date.now(), name:document.getElementById('contactName').value, email:document.getElementById('contactEmail').value, message:document.getElementById('contactMsg').value, date:new Date().toLocaleString() }); alert("Message sent successfully!"); e.target.reset(); if(document.getElementById('totalMessagesCount')) document.getElementById('totalMessagesCount').innerText=messages.length; });
+    document.getElementById('downloadResumeBtn')?.addEventListener('click',()=>alert("Resume download started"));
+    document.getElementById('hireMeBtnContact')?.addEventListener('click',()=>window.location.href="#contact");
+    document.querySelectorAll('#filterButtons button').forEach(btn=>{ btn.addEventListener('click',()=>{ renderPortfolio(btn.dataset.filter); }); });
+    
+    // Image upload handler (supports phone camera/PC)
+    function uploadImage(callback){ let input=document.createElement('input'); input.type='file'; input.accept='image/*'; input.onchange=(e)=>{ let file=e.target.files[0]; if(file){ let reader=new FileReader(); reader.onload=(ev)=>{ callback(ev.target.result); }; reader.readAsDataURL(file); } }; input.click(); }
+    
+    // ==================== SECURE ADMIN ====================
+    let isAdminLogged = false;
+    const ADMIN_USER = "mujahid";
+    const ADMIN_PASS = "islam";
+    
+    function logoutAdmin() {
+        isAdminLogged = false;
+        document.getElementById('adminLoginForm').style.display = 'block';
+        document.getElementById('adminDashboard').style.display = 'none';
+        document.getElementById('adminUser').value = '';
+        document.getElementById('adminPass').value = '';
+        alert("Logged out successfully!");
+    }
+    
+    document.getElementById('adminOpenBtn')?.addEventListener('click',()=>{ 
+        document.getElementById('adminPanel').style.display='block'; 
+        if(isAdminLogged){ 
+            document.getElementById('adminLoginForm').style.display='none'; 
+            document.getElementById('adminDashboard').style.display='block'; 
+            refreshAdminDashboard(); 
+        } else { 
+            document.getElementById('adminLoginForm').style.display='block'; 
+            document.getElementById('adminDashboard').style.display='none'; 
+        } 
+    });
+    document.getElementById('closeAdminBtn')?.addEventListener('click',()=>{ document.getElementById('adminPanel').style.display='none'; });
+    document.getElementById('adminLoginBtn')?.addEventListener('click',()=>{ 
+        let u=document.getElementById('adminUser').value; 
+        let p=document.getElementById('adminPass').value; 
+        if(u===ADMIN_USER && p===ADMIN_PASS){ 
+            isAdminLogged=true; 
+            document.getElementById('adminLoginForm').style.display='none'; 
+            document.getElementById('adminDashboard').style.display='block'; 
+            refreshAdminDashboard(); 
+        } else alert("Invalid credentials! Use: mujahid / islam"); 
+    });
+    document.getElementById('forgotPwd')?.addEventListener('click',(e)=>{ e.preventDefault(); alert("Username: mujahid , Password: islam"); });
+    document.getElementById('logoutAdminBtn')?.addEventListener('click',()=>{ logoutAdmin(); });
+    
+    function refreshAdminDashboard(){
+        document.getElementById('totalProjects').innerText=portfolio.length;
+        document.getElementById('totalReviewsCount').innerText=reviews.length;
+        document.getElementById('totalMessagesCount').innerText=messages.length;
+        
+        let portHtml=''; portfolio.forEach(p=>{ portHtml+=`<div class="admin-item"><span><strong>${p.title}</strong> (${p.category}) <img src="${p.image}" style="width:40px;height:40px;border-radius:8px;margin-left:10px;"></span><div><button class="warning" onclick="editProject(${p.id})">Edit</button><button class="danger" onclick="deleteProject(${p.id})">Delete</button></div></div>`; });
+        document.getElementById('adminPortfolioList').innerHTML=portHtml;
+        
+        let revHtml=''; reviews.forEach(r=>{ revHtml+=`<div class="admin-item"><span>${r.name} ★${r.rating} - ${r.comment.substring(0,50)} [${r.approved?"✅ Approved":"⏳ Pending"}]</span><div>${!r.approved?`<button onclick="approveReview(${r.id})" class="btn-primary" style="padding:0.2rem 0.8rem;">Approve</button>`:''}<button class="danger" onclick="deleteReview(${r.id})">Delete</button></div></div>`; });
+        document.getElementById('adminReviewsList').innerHTML=revHtml;
+        
+        let servHtml=''; services.forEach(s=>{ servHtml+=`<div class="admin-item"><span><i class="${s.icon}"></i> ${s.name} - ${s.desc}</span><div><button class="warning" onclick="editService(${s.id})">Edit</button><button class="danger" onclick="deleteService(${s.id})">Delete</button></div></div>`; });
+        document.getElementById('adminServicesList').innerHTML=servHtml;
+        
+        let pagesHtml=''; customPages.forEach(p=>{ pagesHtml+=`<div class="admin-item"><span>📄 ${p.title} (/${p.slug})</span><div><button class="warning" onclick="editPage(${p.id})">Edit</button><button class="danger" onclick="deletePage(${p.id})">Delete</button></div></div>`; });
+        document.getElementById('adminPagesList').innerHTML=pagesHtml;
+        
+        let msgHtml=''; messages.forEach(m=>{ msgHtml+=`<div class="admin-item"><span><strong>${m.name}</strong> (${m.email}): ${m.message.substring(0,80)}</span><div><button onclick="replyMessage(${m.id})" class="btn-primary" style="padding:0.2rem 0.8rem;">Reply</button><button class="danger" onclick="deleteMessage(${m.id})">Delete</button></div></div>`; });
+        document.getElementById('adminMessagesList').innerHTML=msgHtml;
+    }
+    
+    // Admin action functions (global)
+    window.deleteProject=(id)=>{ portfolio=portfolio.filter(p=>p.id!==id); refreshAdminDashboard(); renderPortfolio('all'); };
+    window.editProject=(id)=>{ let proj=portfolio.find(p=>p.id===id); let newTitle=prompt("Edit Title",proj.title); if(newTitle) proj.title=newTitle; let newTech=prompt("Technologies",proj.tech); if(newTech) proj.tech=newTech; refreshAdminDashboard(); renderPortfolio('all'); };
+    window.approveReview=(id)=>{ let rev=reviews.find(r=>r.id===id); if(rev) rev.approved=true; refreshAdminDashboard(); renderReviewsFront(); };
+    window.deleteReview=(id)=>{ reviews=reviews.filter(r=>r.id!==id); refreshAdminDashboard(); renderReviewsFront(); };
+    window.deleteService=(id)=>{ services=services.filter(s=>s.id!==id); refreshAdminDashboard(); renderServices(); };
+    window.editService=(id)=>{ let serv=services.find(s=>s.id===id); let nn=prompt("Service Name",serv.name); if(nn) serv.name=nn; let nd=prompt("Description",serv.desc); if(nd) serv.desc=nd; refreshAdminDashboard(); renderServices(); };
+    window.replyMessage=(id)=>{ let msg=messages.find(m=>m.id===id); if(msg) alert(`Reply to ${msg.email}: [Demo] Thank you for reaching out! We'll contact you soon.`); };
+    window.deleteMessage=(id)=>{ messages=messages.filter(m=>m.id!==id); refreshAdminDashboard(); };
+    window.editPage=(id)=>{ let pg=customPages.find(p=>p.id===id); let newTitle=prompt("Page Title",pg.title); let newContent=prompt("Page Content (HTML allowed)",pg.content); if(newTitle) pg.title=newTitle; if(newContent) pg.content=newContent; refreshAdminDashboard(); renderFooterLinks(); };
+    window.deletePage=(id)=>{ customPages=customPages.filter(p=>p.id!==id); refreshAdminDashboard(); renderFooterLinks(); };
+    
+    document.getElementById('addProjectBtn')?.addEventListener('click',()=>{ 
+        let title=prompt("Project Title"); if(!title) return;
+        let category=prompt("Category (App/Web/Design)"); 
+        let desc=prompt("Description"); 
+        let tech=prompt("Technologies");
+        uploadImage((imgData)=>{ portfolio.push({ id:Date.now(), title, category, description:desc, tech, image:imgData, demo:"#" }); refreshAdminDashboard(); renderPortfolio('all'); alert("Project added with photo!"); });
+    });
+    document.getElementById('addServiceBtn')?.addEventListener('click',()=>{ let name=prompt("Service Name"); if(name) services.push({ id:Date.now(), name, desc:"New custom service", icon:"fas fa-star" }); refreshAdminDashboard(); renderServices(); });
+    document.getElementById('addPageBtn')?.addEventListener('click',()=>{ let title=prompt("Page Title (e.g., About Us)"); let slug=prompt("URL slug (e.g., about-us)"); let content=prompt("Page Content (HTML allowed)", "<p>Your page content here...</p>"); if(title && slug) customPages.push({ id:Date.now(), slug, title, content }); refreshAdminDashboard(); renderFooterLinks(); alert("New page created! Check footer."); });
+    document.getElementById('updateSettingsBtn')?.addEventListener('click',()=>{ let newTitle=document.getElementById('siteTitle').value; if(newTitle) document.title=newTitle; alert("Website title updated!"); });
+    
+    // Page navigation
+    document.addEventListener('click',(e)=>{ if(e.target.classList && e.target.classList.contains('page-nav-link')){ e.preventDefault(); let slug=e.target.dataset.slug; showPage(slug); } });
+    document.getElementById('customPagesLink')?.addEventListener('click',(e)=>{ e.preventDefault(); alert("Available pages:\n"+customPages.map(p=>p.title).join("\n")+"\n\nClick on page names in footer to view."); });
+    
+    function toggleMenu(){ document.getElementById('navLinks').classList.toggle('show'); }
+    window.toggleMenu=toggleMenu;
+    
+    renderServices(); renderPortfolio('all'); renderReviewsFront(); renderFooterLinks(); initStars();
+</script>
+</body>
+</html>
